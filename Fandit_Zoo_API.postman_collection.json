@@ -1,0 +1,166 @@
+{
+	"info": {
+		"_postman_id": "fandit-zoo-collection",
+		"name": "Fandit Zoo API",
+		"description": "Colección de peticiones para la API de gestión de Zoológicos y Especies Animales. Cumple con todos los requerimientos del test técnico de FANDIT.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Listar todos los Zoos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/zoos/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"zoos",
+						""
+					]
+				},
+				"description": "**Objetivo:** Obtener una lista de todos los zoológicos registrados.\n\n**Respuesta Esperada:** Un array de objetos. Cada objeto incluye:\n- Datos básicos del zoo (nombre, ciudad, país, etc.).\n- `total_animales`: Número total de especies animales en ese zoo.\n- `animales_por_familia`: Un objeto donde cada clave es una familia (ej: \"Félidos\") y el valor es un array con los nombres vulgares de los animales de esa familia.\n\n**Ejemplo de uso:** Útil para generar reportes o dashboards que muestren la biodiversidad por familia en cada zoológico."
+			},
+			"response": []
+		},
+		{
+			"name": "Crear un nuevo Zoo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Zoo de Madrid\",\n  \"ciudad\": \"Madrid\",\n  \"pais\": \"España\",\n  \"tamaño_m2\": 20000,\n  \"presupuesto_anual\": 5000000.00,\n  \"animales\": [\"Panthera leo\", \"Loxodonta africana\", \"Gorilla gorilla\"]\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/zoos/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"zoos",
+						""
+					]
+				},
+				"description": "**Objetivo:** Crear un nuevo zoológico y asociarle especies animales en una sola petición, tal como se especifica en los requerimientos.\n\n**Body Requerido (JSON):**\n- `nombre`, `ciudad`, `pais`: Texto.\n- `tamaño_m2`: Número entero positivo.\n- `presupuesto_anual`: Número decimal.\n- `animales`: **Array de strings** con los `nombre_cientifico` de las especies (ej: `[\"Panthera leo\", \"Loxodonta africana\"]`).\n\n**Comportamiento:** Si una especie no existe, se crea automáticamente (gracias a `get_or_create`).\n\n**Respuesta:** Devuelve `201 Created` y los datos básicos del zoo creado (sin `total_animales` ni `animales_por_familia`, ya que estos se calculan solo en las peticiones GET)."
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener detalle de un Zoo (por ID)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/zoos/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"zoos",
+						"1",
+						""
+					]
+				},
+				"description": "**Objetivo:** Obtener los detalles completos de un zoológico específico, identificado por su ID.\n\n**Respuesta Esperada:** Un objeto con todos los datos del zoo, incluyendo `total_animales` y `animales_por_familia`, igual que en el listado general. Ideal para ver el detalle de un zoológico en particular."
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar un Zoo (por ID)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Zoo de Madrid - Actualizado\",\n  \"ciudad\": \"Madrid\",\n  \"pais\": \"España\",\n  \"tamaño_m2\": 22000,\n  \"presupuesto_anual\": 5500000.00,\n  \"animales\": [\"Panthera tigris tigris\", \"Gorilla gorilla\"]\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/zoos/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"zoos",
+						"1",
+						""
+					]
+				},
+				"description": "**Objetivo:** Actualizar completamente los datos de un zoológico existente, incluyendo su lista de animales.\n\n**Body Requerido:** Igual que en la creación (`nombre`, `ciudad`, `presupuesto_anual`, `animales`, etc.).\n\n**Comportamiento:** La lista de animales existente se **sobrescribe completamente** por la nueva lista enviada. Las especies se crean si no existen.\n\n**Respuesta:** Devuelve `200 OK` y los datos actualizados del zoo (sin los campos calculados)."
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar un Zoo (por ID)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/zoos/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"zoos",
+						"1",
+						""
+					]
+				},
+				"description": "**Objetivo:** Eliminar permanentemente un zoológico y todas sus relaciones con las especies animales.\n\n**Nota Importante:** Esta operación **NO** elimina las especies animales de la base de datos, solo rompe la relación con el zoo. Las especies pueden seguir existiendo y estar asociadas a otros zoos.\n\n**Respuesta Esperada:** `204 No Content` si la operación es exitosa."
+			},
+			"response": []
+		}
+	]
+}

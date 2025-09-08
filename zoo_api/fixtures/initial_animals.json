@@ -1,0 +1,42 @@
+[
+  {
+    "model": "zoo_api.animalspecies",
+    "pk": 1,
+    "fields": {
+      "nombre_vulgar": "León",
+      "nombre_cientifico": "Panthera leo",
+      "familia": "Félidos",
+      "en_peligro_extincion": false
+    }
+  },
+  {
+    "model": "zoo_api.animalspecies",
+    "pk": 2,
+    "fields": {
+      "nombre_vulgar": "Tigre de Bengala",
+      "nombre_cientifico": "Panthera tigris tigris",
+      "familia": "Félidos",
+      "en_peligro_extincion": true
+    }
+  },
+  {
+    "model": "zoo_api.animalspecies",
+    "pk": 3,
+    "fields": {
+      "nombre_vulgar": "Elefante Africano",
+      "nombre_cientifico": "Loxodonta africana",
+      "familia": "Elefántidos",
+      "en_peligro_extincion": true
+    }
+  },
+  {
+    "model": "zoo_api.animalspecies",
+    "pk": 4,
+    "fields": {
+      "nombre_vulgar": "Gorila",
+      "nombre_cientifico": "Gorilla gorilla",
+      "familia": "Primates",
+      "en_peligro_extincion": true
+    }
+  }
+]
